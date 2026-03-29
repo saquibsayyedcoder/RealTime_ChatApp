@@ -1,42 +1,35 @@
-# ✨ Full Stack Realtime Chat App ✨
+# 🚀 MERN Real-Time Chat Application
 
-![Demo App](/frontend/public/screenshot-for-readme.png)
+A full-stack real-time chat application built using the MERN stack with Socket.io for live communication.
 
-[Video Tutorial on Youtube](https://youtu.be/ntKkVrQqBYY)
+---
 
-Highlights:
+## 🌐 Live Demo
 
-- 🌟 Tech stack: MERN + Socket.io + TailwindCSS + Daisy UI
-- 🎃 Authentication && Authorization with JWT
-- 👾 Real-time messaging with Socket.io
-- 🚀 Online user status
-- 👌 Global state management with Zustand
-- 🐞 Error handling both on the server and on the client
-- ⭐ At the end Deployment like a pro for FREE!
-- ⏳ And much more!
+- Frontend: https://your-frontend.vercel.app
+- Backend: https://your-backend.onrender.com
 
-### Setup .env file
+---
 
-```js
-MONGODB_URI=...
-PORT=5001
-JWT_SECRET=...
+## 🛠️ Tech Stack
 
-CLOUDINARY_CLOUD_NAME=...
-CLOUDINARY_API_KEY=...
-CLOUDINARY_API_SECRET=...
+- Frontend: React (Vite)
+- Backend: Node.js + Express
+- Database: MongoDB Atlas
+- Real-time: Socket.io
+- Cloud Storage: Cloudinary
+- Deployment: Vercel + Render
 
-NODE_ENV=development
-```
+---
 
-### Build the app
+## ✨ Features
 
-```shell
-npm run build
-```
+- 🔐 Authentication (JWT)
+- 💬 Real-time messaging
+- 🟢 Online/offline status
+- 📁 Media upload (Cloudinary)
+- ⚡ Fast and responsive UI
 
-### Start the app
+---
 
-```shell
-npm start
-```
+## 📂 Project Structure
