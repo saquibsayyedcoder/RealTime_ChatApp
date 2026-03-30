@@ -6,7 +6,7 @@ A full-stack real-time chat application built using the MERN stack with Socket.i
 
 ## 🌐 Live Demo
 
-- Frontend:https://real-time-chat-app-taupe-sigma.vercel.app
+- Frontend:https://real-time-chat-app-saquibsayyedcoders-projects.vercel.app
 - Backend: https://realtime-chatapp-tut2.onrender.com
 
 ---
