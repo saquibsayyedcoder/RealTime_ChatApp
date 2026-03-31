@@ -12,10 +12,19 @@ const LoginPage = () => {
   });
   const { login, isLoggingIn } = useAuthStore();
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    login(formData);
-  };
+// ✅ frontend/src/pages/Login.jsx - handleSubmit fix
+const handleSubmit = async (e) => {
+  e.preventDefault();
+  
+  // ✅ Await the login action and handle result
+  const result = await login(formData);
+  
+  // ✅ Optional: handle success/failure explicitly
+  if (result?.success) {
+    // Login succeeded - redirect handled in store
+  }
+  // Errors are already shown via toast in the store
+};
 
   return (
     <div className="h-screen grid lg:grid-cols-2">

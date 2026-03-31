@@ -25,14 +25,21 @@ const SignUpPage = () => {
 
     return true;
   };
+// ✅ frontend/src/pages/SignupPage.jsx - handleSubmit fix  
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const success = validateForm();
+  if (success !== true) return;
 
-    const success = validateForm();
-
-    if (success === true) signup(formData);
-  };
+  // ✅ Await signup and handle result
+  const result = await signup(formData);
+  
+  if (result?.success) {
+    // Signup succeeded - redirect handled in store
+  }
+  // Errors already shown via toast
+};
 
   return (
     <div className="min-h-screen grid lg:grid-cols-2">

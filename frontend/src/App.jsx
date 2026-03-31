@@ -32,7 +32,7 @@ const App = () => {
         <Loader className="size-10 animate-spin" />
       </div>
     );
-
+console.log('🌐 [BUILD-TIME] VITE_API_URL:', import.meta.env.VITE_API_URL);
   return (
     <div data-theme={theme}>
       <Navbar />

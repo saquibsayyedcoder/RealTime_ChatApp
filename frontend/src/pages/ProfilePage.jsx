@@ -1,25 +1,88 @@
-import { useState } from "react";
-import { useAuthStore } from "../store/useAuthStore";
-import { Camera, Mail, User } from "lucide-react";
+// ✅ frontend/src/pages/ProfilePage.jsx - handleImageUpload fix
+import { useState, useCallback } from 'react';
+import { useAuthStore } from '../store/useAuthStore';
+import { Camera, Mail, User } from 'lucide-react';
+import toast from 'react-hot-toast';
 
 const ProfilePage = () => {
   const { authUser, isUpdatingProfile, updateProfile } = useAuthStore();
   const [selectedImg, setSelectedImg] = useState(null);
 
+  // ✅ Compress image before upload (prevents 413 errors)
+  const compressImage = useCallback((file, maxWidth = 800, quality = 0.7) => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      
+      reader.onload = (event) => {
+        const img = new Image();
+        img.src = event.target.result;
+        
+        img.onload = () => {
+          // Calculate new dimensions
+          let width = img.width;
+          let height = img.height;
+          
+          if (width > maxWidth) {
+            height = Math.round((height * maxWidth) / width);
+            width = maxWidth;
+          }
+          
+          // Create canvas and compress
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          
+          // Convert to compressed base64
+          const compressed = canvas.toDataURL('image/jpeg', quality);
+          resolve(compressed);
+        };
+        
+        img.onerror = reject;
+      };
+      
+      reader.onerror = reject;
+    });
+  }, []);
+
   const handleImageUpload = async (e) => {
-    const file = e.target.files[0];
+    const file = e.target.files?.[0];
     if (!file) return;
 
-    const reader = new FileReader();
+    // ✅ Validate file type
+    if (!file.type.startsWith('image/')) {
+      toast.error('Please select a valid image file');
+      return;
+    }
+    
+    // ✅ Validate file size (max 5MB before compression)
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error('Image too large. Please select an image under 5MB');
+      return;
+    }
 
-    reader.readAsDataURL(file);
-
-    reader.onload = async () => {
-      const base64Image = reader.result;
-      setSelectedImg(base64Image);
-      await updateProfile({ profilePic: base64Image });
-    };
+    try {
+      // ✅ Compress image before sending
+      const compressedImage = await compressImage(file);
+      setSelectedImg(compressedImage);
+      
+      const result = await updateProfile({ profilePic: compressedImage });
+      
+      if (!result?.success) {
+        // Error already shown via toast in store
+        // Revert preview on failure
+        setSelectedImg(authUser?.profilePic || null);
+      }
+    } catch (error) {
+      console.error('Image upload error:', error);
+      toast.error('Failed to process image. Please try again.');
+      setSelectedImg(authUser?.profilePic || null);
+    }
   };
+
+  // ... rest of component unchanged
 
   return (
     <div className="h-screen pt-20">
